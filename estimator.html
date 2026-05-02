@@ -17,44 +17,47 @@
 
     /* ─────────────────────────────────────────
        데이터 정의 (구글 시트 기반)
-       추후 할인 유형별로 항목을 추가하세요.
     ───────────────────────────────────────── */
     const DISCOUNT_TYPES = {
       PROMO_CODE: {
         label: '프로모션 코드 입력 할인',
-        tabLabel: '프로모션 코드 입력 할인',              // ① 탭 버튼 표시 텍스트
+        tabLabel: '프로모션 코드 입력 할인',
         items: [
-          // ── PSS 처리 항목 (홈페이지 개발 불필요) ──
-          { id: 'pc01', group: 'pss',  label: '프로모션 코드 세팅',                            days: 0,   note: '' },
-          { id: 'pc02', group: 'pss',  label: '할인 프로모션 판매 기간 제한',                   days: 0,   note: '' },
-          { id: 'pc03', group: 'pss',  label: '할인 프로모션 탑승 기간 제한',                   days: 0,   note: '' },
-          { id: 'pc04', group: 'pss',  label: '할인 노선 적용',                                days: 0,   note: '' },
-          { id: 'pc05', group: 'pss',  label: '노선 Class 별 할인 적용',                       days: 0,   note: '' },
-          { id: 'pc06', group: 'pss',  label: '왕복, 편도 할인 적용',                          days: 0,   note: '' },
-          { id: 'pc07', group: 'pss',  label: '노선별 할인율',                                 days: 0,   note: '' },
-          { id: 'pc08', group: 'pss',  label: '노선별 할인 운임 금액',                         days: 0,   note: '' },
+          // ── 네비테어 PSS 세팅 항목 ──
+          { id: 'pc01', group: 'pss', label: '프로모션 코드 세팅',                           days: 0,   note: '' },
+          { id: 'pc02', group: 'pss', label: '할인 프로모션 판매 기간 제한',                  days: 0,   note: '' },
+          { id: 'pc03', group: 'pss', label: '할인 프로모션 탑승 기간 제한',                  days: 0,   note: '' },
+          { id: 'pc04', group: 'pss', label: '할인 노선 적용',                               days: 0,   note: '' },
+          { id: 'pc05', group: 'pss', label: '노선 Class 별 할인 적용',                      days: 0,   note: '' },
+          { id: 'pc06', group: 'pss', label: '왕복, 편도 할인 적용',                         days: 0,   note: '' },
+          { id: 'pc07', group: 'pss', label: '노선별 할인율',                                days: 0,   note: '' },
+          { id: 'pc08', group: 'pss', label: '노선별 할인 운임 금액',                        days: 0,   note: '' },
           // ── 홈페이지 개발 필요 항목 ──
-          { id: 'pc09', group: 'web',  label: '프로모션 코드 입력 시 특정 SSR Code 적용',       days: 0,   note: '엔진(engine)에서 세팅' },
-          { id: 'pc10', group: 'web',  label: '통화(Currency) 적용 제한',                      days: 0.5, note: '' },
-          { id: 'pc11', group: 'web',  label: '다국어 웹사이트 적용 제한',                     days: 0.5, note: '' },
-          { id: 'pc12', group: 'web',  label: '특정 국가 or 특정 공항 출발 할인 제한',          days: 1,   note: '' },  // ③ 1.5→1일
-          { id: 'pc13', group: 'web',  label: '할인 쿠폰 사용 제한',                           days: 1,   note: '쿠폰 종류: 감사 쿠폰, 신규 회원 가입 쿠폰' },
+          { id: 'pc09', group: 'web', label: '프로모션 코드 입력 시 특정 SSR Code 적용',      days: 0,   note: '요청자가 엔진(engine)에서 세팅' },
+          { id: 'pc10', group: 'web', label: '통화(Currency) 적용 제한',                     days: 0.5, note: '' },
+          { id: 'pc11', group: 'web', label: '다국어 웹사이트 적용 제한',                    days: 0.5, note: '' },
+          { id: 'pc12', group: 'web', label: '특정 국가 or 특정 공항 출발 할인 제한',         days: 1,   note: '' },
+          { id: 'pc13', group: 'web', label: '할인 쿠폰 사용 제한',                          days: 1,   note: '쿠폰 종류: 감사 쿠폰, 신규 회원 가입 쿠폰' },
           // ── 유의 사항 ──
-          { id: 'pc14', group: 'na',   label: '',  days: 0,                                   // ⑦ 라벨 삭제
-            note: '최초 예매 시 적용된 프로모션 코드는 여정 변경 시 유지 불가\n해당 기능 개발은 27년 이후에 재검토 예정',  // ⑧ 추가 문구
-            noteRed: true },                                                                   // ⑧ 빨간색
+          { id: 'pc14', group: 'na',  label: '', days: 0,
+            note: '- 최초 예매 시 적용된 프로모션 코드는 여정 변경 시 유지 불가\n- 해당 기능 개발은 27년 이후에 재검토 예정',
+            noteRed: true },
         ],
       },
-      // 향후 추가 예정 ─────────────────────
-      // IDENTITY: { label: '신분 할인 프로모션', items: [] },
-      // COUPON:   { label: '쿠폰 할인 프로모션',  items: [] },
-      // PAYMENT:  { label: '결제 할인 프로모션',  items: [] },
+      // IDENTITY: { label: '신분 할인 프로모션',  items: [] },
+      // COUPON:   { label: '쿠폰 할인 프로모션',   items: [] },
+      // PAYMENT:  { label: '결제 할인 프로모션',   items: [] },
     };
 
+    const INIT_EXTRA = () => [
+      { id: 'ex1', checked: false, text: '' },
+    ];
+
     /* ─────────────────────────────────────────
-       서브 컴포넌트: 섹션
+       서브 컴포넌트: 고정 섹션
+       noCheckbox=true 이면 체크박스·label 없이 렌더
     ───────────────────────────────────────── */
-    function Section({ title, badge, badgeClass, descText, items, checked, onToggle, showDaysBadge, disabled }) {
+    function Section({ title, badge, badgeClass, descText, items, checked, onToggle, showDaysBadge, disabled, noCheckbox }) {
       return (
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
           <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-slate-100">
@@ -62,59 +65,116 @@
             <h3 className="font-semibold text-slate-800 text-sm">{title}</h3>
             <span className="ml-auto text-xs text-slate-400">{items.length}개 항목</span>
           </div>
-          {/* ⑥ descText가 있을 때만 표시 */}
           {descText && (
             <p className="px-5 py-2 text-xs text-slate-400 bg-slate-50 border-b border-slate-100">{descText}</p>
           )}
           <div className="divide-y divide-slate-50">
-            {items.map((item) => (
-              <label
-                key={item.id}
-                className={`flex items-start gap-3 px-5 py-3.5 transition-colors select-none
-                  ${disabled
-                    ? 'opacity-60 cursor-not-allowed'
-                    : checked[item.id]
-                      ? 'bg-blue-50 cursor-pointer'
-                      : 'hover:bg-slate-50 cursor-pointer'
-                  }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={!!checked[item.id]}
-                  onChange={() => !disabled && onToggle(item.id)}
-                  disabled={disabled}
-                  className="mt-0.5 w-4 h-4 accent-blue-600 shrink-0"
-                />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-3">
-                    {/* ⑦ label이 있을 때만 표시 */}
+            {items.map((item) => {
+              const WrapEl = noCheckbox ? 'div' : 'label';
+              return (
+                <WrapEl
+                  key={item.id}
+                  className={`flex items-start gap-3 px-5 py-3.5 transition-colors select-none
+                    ${noCheckbox
+                      ? 'cursor-default'
+                      : disabled
+                        ? 'opacity-60 cursor-not-allowed'
+                        : checked[item.id]
+                          ? 'bg-blue-50 cursor-pointer'
+                          : 'hover:bg-slate-50 cursor-pointer'
+                    }`}
+                >
+                  {/* ③ noCheckbox=true 이면 체크박스 생략 */}
+                  {!noCheckbox && (
+                    <input
+                      type="checkbox"
+                      checked={!!checked[item.id]}
+                      onChange={() => !disabled && onToggle(item.id)}
+                      disabled={disabled}
+                      className="mt-0.5 w-4 h-4 accent-blue-600 shrink-0"
+                    />
+                  )}
+                  <div className="flex-1 min-w-0">
                     {item.label && (
-                      <span className={`text-sm ${checked[item.id] ? 'text-blue-700 font-medium' : 'text-slate-700'}`}>
-                        {item.label}
-                      </span>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className={`text-sm ${!noCheckbox && checked[item.id] ? 'text-blue-700 font-medium' : 'text-slate-700'}`}>
+                          {item.label}
+                        </span>
+                        {showDaysBadge && (
+                          item.days > 0
+                            ? <span className="shrink-0 text-xs font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                {item.days}일
+                              </span>
+                            : item.group === 'web'
+                              ? <span className="shrink-0 text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                  엔진(engine) 처리
+                                </span>
+                              : null
+                        )}
+                      </div>
                     )}
-                    {showDaysBadge && (
-                      item.days > 0
-                        ? <span className="shrink-0 text-xs font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full whitespace-nowrap">
-                            {item.days}일
-                          </span>
-                        : item.group === 'web'
-                          ? <span className="shrink-0 text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full whitespace-nowrap">
-                              엔진(engine) 처리
-                            </span>
-                          : null
+                    {item.note && (
+                      <p className={`text-xs mt-0.5 leading-relaxed whitespace-pre-line
+                        ${item.noteRed ? 'text-red-500 font-medium' : 'text-slate-400'}`}>
+                        {item.note}
+                      </p>
                     )}
                   </div>
-                  {/* ⑧ noteRed 여부에 따라 색상 분기, 줄바꿈 지원 */}
-                  {item.note && (
-                    <p className={`text-xs mt-0.5 leading-relaxed whitespace-pre-line
-                      ${item.noteRed ? 'text-red-500 font-medium' : 'text-slate-400'}`}>
-                      {item.note}
-                    </p>
-                  )}
+                </WrapEl>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    /* ─────────────────────────────────────────
+       서브 컴포넌트: 기타 추가 요구사항 섹션
+    ───────────────────────────────────────── */
+    function ExtraSection({ items, onToggle, onTextChange, onAdd, onRemove }) {
+      return (
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div className="flex items-center gap-2.5 px-5 py-3.5 border-b border-slate-100">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-600">기타</span>
+            <h3 className="font-semibold text-slate-800 text-sm">홈페이지 추가 개발 요구 사항</h3>
+          </div>
+          <div className="divide-y divide-slate-50">
+            {items.map((item) => (
+              <div key={item.id}>
+                <div className="flex items-center gap-3 px-5 py-3">
+                  <input
+                    type="checkbox"
+                    checked={item.checked}
+                    onChange={() => onToggle(item.id)}
+                    className="w-4 h-4 accent-blue-600 shrink-0"
+                  />
+                  <input
+                    type="text"
+                    value={item.text}
+                    onChange={(e) => onTextChange(item.id, e.target.value)}
+                    placeholder="추가 요구 사항을 입력하세요"
+                    className="flex-1 text-sm text-slate-700 border border-slate-200 rounded-lg px-3 py-1.5
+                      focus:outline-none focus:ring-2 focus:ring-blue-300 placeholder-slate-300"
+                  />
+                  <button
+                    onClick={() => onRemove(item.id)}
+                    className="shrink-0 text-slate-300 hover:text-red-400 transition-colors text-xl leading-none pb-0.5"
+                    title="항목 삭제"
+                  >×</button>
                 </div>
-              </label>
+                {item.text.trim() && (
+                  <p className="px-5 pb-2.5 text-xs text-red-500 font-medium">추가 개발 공수 산정 필요</p>
+                )}
+              </div>
             ))}
+          </div>
+          <div className="px-5 py-3 border-t border-slate-100">
+            <button
+              onClick={onAdd}
+              className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors"
+            >
+              + 항목 추가
+            </button>
           </div>
         </div>
       );
@@ -126,6 +186,7 @@
     function App() {
       const [selectedType, setSelectedType] = useState('PROMO_CODE');
       const [checked, setChecked]           = useState({});
+      const [extraItems, setExtraItems]     = useState(INIT_EXTRA);
 
       const typeKeys   = Object.keys(DISCOUNT_TYPES);
       const currentDef = DISCOUNT_TYPES[selectedType];
@@ -137,30 +198,38 @@
 
       const toggle = (id) => setChecked(prev => ({ ...prev, [id]: !prev[id] }));
 
-      const handleTypeChange = (key) => {
-        setSelectedType(key);
-        setChecked({});
-      };
+      const handleTypeChange = (key) => { setSelectedType(key); setChecked({}); };
 
-      /* 산정 로직 (④ openDate·startDate 제거) */
+      /* 기타 항목 조작 */
+      const toggleExtra     = (id) => setExtraItems(prev => prev.map(i => i.id === id ? { ...i, checked: !i.checked } : i));
+      const updateExtraText = (id, text) => setExtraItems(prev => prev.map(i => i.id === id ? { ...i, text } : i));
+      const addExtraItem    = () => setExtraItems(prev => [...prev, { id: `ex${Date.now()}`, checked: false, text: '' }]);
+      const removeExtraItem = (id) => setExtraItems(prev => prev.filter(i => i.id !== id));
+
+      /* ④ 초기화: 모든 상태 리셋 */
+      const resetAll = () => { setChecked({}); setExtraItems(INIT_EXTRA()); };
+
+      /* 산정 로직 */
       const calc = useMemo(() => {
         const checkedWeb = webItems.filter(i => checked[i.id] && i.days > 0);
         const checkedPss = pssItems.filter(i => checked[i.id]);
         const rawDays    = checkedWeb.reduce((s, i) => s + i.days, 0);
         const applyBuf   = checkedWeb.length >= 3;
         const totalDays  = applyBuf ? +(rawDays * 1.2).toFixed(1) : rawDays;
-
         return { checkedWeb, checkedPss, rawDays, applyBuf, totalDays };
       }, [checked, webItems, pssItems]);
 
       /* 결과 텍스트 복사 */
       const copyResult = () => {
+        const checkedExtras = extraItems.filter(i => i.checked && i.text.trim());
         const lines = [
           `[홈페이지 개발 공수 산정 결과]`,
           `할인 유형  : ${currentDef.label}`,
           `선택 항목  : ${calc.checkedWeb.length + calc.checkedPss.length}개`,
           `웹 개발 항목:`,
           ...calc.checkedWeb.map(i => `  - ${i.label} (${i.days}일)`),
+          checkedExtras.length > 0 ? `기타 요구사항:` : '',
+          ...checkedExtras.map(i => `  - ${i.text}`),
           `기본 공수  : ${calc.rawDays}일`,
           calc.applyBuf ? `버퍼 적용  : +20% → ${calc.totalDays}일` : '',
           `총 개발 공수: ${calc.totalDays}일`,
@@ -168,28 +237,18 @@
         navigator.clipboard.writeText(lines).then(() => alert('클립보드에 복사되었습니다.'));
       };
 
-      const resetAll = () => setChecked({});
-
       return (
         <div className="min-h-screen bg-slate-50">
-          {/* ── 헤더 ── */}
+          {/* ── 헤더 (④ 초기화 버튼 제거) ── */}
           <header className="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-10">
-            <div className="max-w-5xl mx-auto flex items-center justify-between">
-              <div>
-                <p className="text-xs text-slate-400 mb-0.5">B. 이벤트 / 할인 프로모션</p>
-                <h1 className="text-xl font-bold text-slate-800">홈페이지 개발 공수 산정기</h1>
-              </div>
-              <button
-                onClick={resetAll}
-                className="text-sm text-slate-500 hover:text-red-500 border border-slate-200 hover:border-red-300 px-4 py-1.5 rounded-lg transition-colors"
-              >
-                초기화
-              </button>
+            <div className="max-w-5xl mx-auto">
+              <p className="text-xs text-slate-400 mb-0.5">B. 이벤트 / 할인 프로모션</p>
+              <h1 className="text-xl font-bold text-slate-800">홈페이지 개발 공수 산정기</h1>
             </div>
           </header>
 
           <main className="max-w-5xl mx-auto px-6 py-6">
-            {/* ── 할인 유형 탭 (① tabLabel 사용) ── */}
+            {/* ── 할인 유형 탭 ── */}
             <div className="flex flex-wrap gap-2 mb-6">
               {typeKeys.map((key) => {
                 const def     = DISCOUNT_TYPES[key];
@@ -240,7 +299,16 @@
                   showDaysBadge={true}
                 />
 
-                {/* ⑤ 유의 사항 / ⑥ descText 없음 */}
+                {/* ② 기타 추가 개발 요구사항 섹션 */}
+                <ExtraSection
+                  items={extraItems}
+                  onToggle={toggleExtra}
+                  onTextChange={updateExtraText}
+                  onAdd={addExtraItem}
+                  onRemove={removeExtraItem}
+                />
+
+                {/* ③ 유의 사항 — noCheckbox=true로 체크박스 제거 */}
                 {naItems.length > 0 && (
                   <Section
                     title="유의 사항"
@@ -251,7 +319,8 @@
                     checked={checked}
                     onToggle={toggle}
                     showDaysBadge={false}
-                    disabled={true}
+                    disabled={false}
+                    noCheckbox={true}
                   />
                 )}
               </div>
@@ -330,8 +399,8 @@
                     </div>
                   )}
 
-                  {/* 복사 버튼 */}
-                  <div className="px-5 py-4">
+                  {/* 결과 복사 버튼 */}
+                  <div className="px-5 pt-4 pb-3">
                     <button
                       onClick={copyResult}
                       disabled={calc.totalDays === 0}
@@ -341,8 +410,18 @@
                       결과 텍스트 복사
                     </button>
                   </div>
-                </div>
 
+                  {/* ④ 초기화 버튼 — 우측 하단 */}
+                  <div className="px-5 pb-4">
+                    <button
+                      onClick={resetAll}
+                      className="w-full py-2 rounded-xl text-sm font-medium transition-all
+                        text-slate-400 hover:text-red-500 border border-slate-200 hover:border-red-300"
+                    >
+                      초기화
+                    </button>
+                  </div>
+                </div>
               </aside>
             </div>
           </main>
